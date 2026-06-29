@@ -1,0 +1,23 @@
+{% extends 'admin/base_admin.html' %}
+
+{% block content %}
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Delete Category</h1>
+    <div class="card mb-4">
+        <div class="card-header">
+            <i class="fas fa-exclamation-triangle me-1"></i>
+            Confirm Deletion
+        </div>
+        <div class="card-body">
+            <p>Are you sure you want to delete the category "{{ category.name }}"?</p>
+            <p class="text-danger">This action cannot be undone. All products in this category will no longer have a category assigned.</p>
+            
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Delete Category</button>
+                <a href="{% url 'admin_categories' %}" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

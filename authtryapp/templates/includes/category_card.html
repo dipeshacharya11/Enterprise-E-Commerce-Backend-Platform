@@ -1,0 +1,48 @@
+<!-- Category Card Component -->
+<div class="category-card" data-category-id="{{ category_data.category.id }}">
+    <!-- Category Image Container -->
+    <div class="category-image-container">
+        {% if category_data.category.image %}
+            <img src="{{ category_data.category.image.url }}" alt="{{ category_data.category.name }}" class="category-image">
+        {% else %}
+            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                 alt="{{ category_data.category.name }}" class="category-image">
+        {% endif %}
+
+        <!-- Category Badge -->
+        <div class="category-badges">
+            <span class="badge category-badge">{{ category_data.product_count }} Product{{ category_data.product_count|pluralize }}</span>
+        </div>
+    </div>
+
+    <!-- Category Information -->
+    <div class="category-info">
+        <!-- Category Title & Description -->
+        <div class="category-title-section">
+            <h3 class="category-title">
+                <a href="{% url 'category_view' category_data.category.slug %}" style="text-decoration: none; color: inherit;">
+                    {{ category_data.category.name }}
+                </a>
+            </h3>
+            {% if category_data.category.description %}
+                <p class="category-description">{{ category_data.category.description|truncatewords:15 }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Category Stats -->
+        <div class="category-stats">
+            <div class="stat-item">
+                <i class="fas fa-box"></i>
+                <span class="stat-text">{{ category_data.product_count }} Product{{ category_data.product_count|pluralize }}</span>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="category-actions">
+            <a href="{% url 'category_view' category_data.category.slug %}" class="browse-category-btn primary">
+                <i class="fas fa-eye"></i>
+                Browse Category
+            </a>
+        </div>
+    </div>
+</div>
